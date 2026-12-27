@@ -1,119 +1,310 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mohamed Artamity — Photographer and visual storyteller. Documentary, portrait and travel photography.">
-  <meta name="theme-color" content="#101010">
-  <title>Mohamed Artamity — Photographer & Visual Storyteller</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Mohamed Artamity — Photographer and Visual Storyteller from Iraq.">
+<title>Mohamed Artamity | Photographer</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#101010;color:#f4f1eb;font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:88%;max-width:1250px;margin:auto}
+header{height:85px;display:flex;align-items:center;border-bottom:1px solid #292929;background:#101010;position:sticky;top:0;z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;width:100%}
+.logo{font-size:21px;letter-spacing:3px;font-weight:bold}
+.logo span{color:#c9a46a}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bbb;transition:.3s}
+nav ul a:hover{color:#c9a46a}
+.hero{min-height:85vh;display:flex;align-items:center;background:linear-gradient(90deg,#101010 10%,#101010d9 55%,#10101055),url('images/hero.jpg') center/cover no-repeat}
+.hero-content{max-width:850px;padding:100px 0}
+.eyebrow{color:#c9a46a;letter-spacing:5px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(50px,9vw,110px);line-height:1.05;margin:25px 0;letter-spacing:-4px}
+.hero h1 span{color:#c9a46a}
+.hero p{font-family:Georgia,serif;font-size:clamp(20px,3vw,29px);font-style:italic;color:#d0c9be;max-width:650px}
+.hero-link{display:inline-block;margin-top:40px;padding:13px 28px;border:1px solid #c9a46a;color:#c9a46a;letter-spacing:2px;font-size:11px;text-transform:uppercase}
+section{padding:110px 0;border-bottom:1px solid #292929}
+.section-label{font-size:11px;letter-spacing:4px;color:#c9a46a;text-transform:uppercase}
+.section-title{font-size:clamp(35px,5vw,58px);font-weight:500;margin:12px 0 45px;line-height:1.15}
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:70px}
+.about-lead{font-family:Georgia,serif;font-size:30px;line-height:1.4;color:#e6ddcf}
+.about-text{color:#b8b2a9;font-size:15px}
+.about-text p{margin-bottom:20px}
+.quote{margin-top:55px;border-left:2px solid #c9a46a;padding:20px 30px;font-family:Georgia,serif;font-size:25px;font-style:italic;color:#e2d7c6}
+.exhibitions{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.exhibition{background:#191919;border:1px solid #333;padding:35px}
+.exhibition .year{color:#c9a46a;font-size:12px;letter-spacing:3px}
+.exhibition h3{font-size:25px;margin:15px 0}
+.exhibition p{color:#aaa}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:65px;padding:55px 0;border-top:1px solid #333}
+.project:first-of-type{border-top:0;padding-top:0}
+.project h3{font-size:40px;line-height:1.2;margin:12px 0 20px}
+.project p{color:#b8b2a9;margin-bottom:18px;font-size:14px}
+.project-tag{font-size:11px;letter-spacing:3px;color:#c9a46a;text-transform:uppercase}
+.project-image{min-height:380px;background:#1c1c1c url('images/homeless-eyes.jpg') center/cover no-repeat}
+.project-image.women{background-image:url('images/womens-day.jpg')}
+.gallery-intro{color:#aaa;max-width:650px;margin-top:-20px;margin-bottom:35px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery img{width:100%;height:320px;object-fit:cover;display:block;filter:brightness(.85);transition:.4s}
+.gallery img:hover{filter:brightness(1);transform:scale(1.01)}
+.gallery-placeholder{height:320px;background:#1b1b1b;display:flex;justify-content:center;align-items:center;color:#777;font-size:12px;letter-spacing:2px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-heading{font-family:Georgia,serif;font-size:55px;line-height:1.2}
+.contact-info{color:#bbb}
+.contact-info p{margin-bottom:15px}
+.contact-info a{color:#c9a46a}
+footer{padding:30px 0;color:#777;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.footer-content{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:800px){
+header{height:auto;padding:20px 0}
+nav{align-items:flex-start;gap:20px;flex-direction:column}
+nav ul{gap:15px;flex-wrap:wrap}
+nav ul a{font-size:10px}
+.about-grid,.project,.contact-grid{grid-template-columns:1fr;gap:30px}
+.exhibitions{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.gallery img,.gallery-placeholder{height:210px}
+section{padding:75px 0}
+}
+</style>
 </head>
+
 <body>
-  <div class="loader" aria-hidden="true"><span>MA.</span></div>
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="Mohamed Artamity home">MOHAMED <span>ARTAMITY</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i></i><i></i></button>
-    <nav class="navigation">
-      <a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
-      <a class="nav-social" href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-image"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow">PHOTOGRAPHER · VISUAL STORYTELLER</p>
-        <h1>Your photos<br>today <em>will become tomorrow's history.</em></h1>
-        <p class="hero-copy">A visual journey through people, places and the moments that connect us.</p>
-        <a class="text-link" href="#work">EXPLORE THE WORK <span>↘</span></a>
-      </div>
-      <div class="hero-bottom"><span>BASED IN IRAQ · AVAILABLE WORLDWIDE</span><span>SCROLL TO DISCOVER ↓</span></div>
-    </section>
+<header>
+<div class="container">
+<nav>
+<a href="#home" class="logo">MOHAMED <span>ARTAMITY</span></a>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#work">Projects</a></li>
+<li><a href="#exhibitions">Exhibitions</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
 
-    <section class="intro section-wrap">
-      <p class="eyebrow">THE ART OF SEEING</p>
-      <p class="intro-line">I look for the <em>human story</em><br>behind every frame.</p>
-      <p class="intro-note">Photography is more than documenting what is in front of the lens. It is about noticing the details, preserving emotion and giving a moment a lasting voice.</p>
-    </section>
+<!-- HERO -->
 
-    <section class="work section-wrap" id="work">
-      <div class="section-heading">
-        <div><p class="eyebrow">SELECTED PHOTOGRAPHS</p><h2>Visual <em>stories.</em></h2></div>
-        <p class="section-aside">A selection of moments, faces<br>and places worth remembering.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filter photographs">
-        <button class="filter active" data-filter="all">ALL WORK</button>
-        <button class="filter" data-filter="documentary">DOCUMENTARY</button>
-        <button class="filter" data-filter="portraits">PORTRAITS</button>
-        <button class="filter" data-filter="travel">TRAVEL & NATURE</button>
-      </div>
-      <div class="gallery">
-        <figure class="gallery-item tall" data-category="documentary">
-          <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=1100&q=85" alt="Community gathering outdoors">
-          <figcaption><span>01 / DOCUMENTARY</span><strong>Human connection</strong></figcaption>
-        </figure>
-        <figure class="gallery-item" data-category="portraits">
-          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=85" alt="Environmental portrait of a man">
-          <figcaption><span>02 / PORTRAITS</span><strong>Quiet presence</strong></figcaption>
-        </figure>
-        <figure class="gallery-item" data-category="travel">
-          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Mountain lake landscape">
-          <figcaption><span>03 / TRAVEL & NATURE</span><strong>Beyond the horizon</strong></figcaption>
-        </figure>
-        <figure class="gallery-item" data-category="documentary">
-          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=85" alt="Children sharing a moment">
-          <figcaption><span>04 / DOCUMENTARY</span><strong>Small moments</strong></figcaption>
-        </figure>
-        <figure class="gallery-item wide" data-category="travel">
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85" alt="Open landscape under a dramatic sky">
-          <figcaption><span>05 / TRAVEL & NATURE</span><strong>The open road</strong></figcaption>
-        </figure>
-        <figure class="gallery-item" data-category="portraits">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85" alt="Woman portrait">
-          <figcaption><span>06 / PORTRAITS</span><strong>Expressions</strong></figcaption>
-        </figure>
-      </div>
-      <p class="gallery-note">DEMO IMAGES — REPLACE THESE WITH YOUR OWN PHOTOGRAPHS BEFORE THE OFFICIAL LAUNCH.</p>
-    </section>
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">Photographer & Visual Storyteller</div>
+<h1>MOHAMED<br><span>ARTAMITY</span></h1>
+<p>Your photos today will become tomorrow's history.</p>
+<a href="#work" class="hero-link">Explore My Stories</a>
+</div>
+</div>
+</section>
 
-    <section class="statement">
-      <p class="eyebrow">BEHIND THE LENS</p>
-      <p>“A photograph is a pause<br>that <em>keeps speaking.</em>”</p>
-    </section>
+<!-- ABOUT -->
 
-    <section class="about section-wrap" id="about">
-      <div class="about-image">
-        <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1100&q=85" alt="Camera and photography equipment">
-      </div>
-      <div class="about-copy">
-        <p class="eyebrow">A LITTLE ABOUT ME</p>
-        <h2>Mohamed<br><em>Artamity.</em></h2>
-        <p> I am Mohamed Sobhi from Iraq, Khanaqin i live in Kurdistan, Erbil
-And I am a professional photographer and I see the world through the lens and viewfinder from all angles with a different vision. I always focus on the moments, feelings and small details that exist in our daily lives.
+<section id="about">
+<div class="container">
+<div class="section-label">01 / WHO I AM</div>
+<h2 class="section-title">About Me</h2>
 
-I often enjoy taking pictures, and most of the time I see that the picture should be as it should be with its meanings, moments, feelings and high value, even if I used simple ways. When I started photography as a beginner , my experiences were simple, but I was able to develop myself and open up to the world of photography and immerse myself in its moments and develop my simple capabilities In order to reach to the depth of photography which I see is not far away! but it takes just moments of planning, thinking, impulsiveness and enthusiasm in the real moments..</p>
-        <p class="about-small">DOCUMENTARY · PORTRAIT · TRAVEL · VISUAL STORYTELLING</p>
-      </div>
-    </section>
+<div class="about-grid">
+<div class="about-lead">
+I see the world through the lens and viewfinder — from different angles, with a different vision.
+</div>
 
-    <section class="contact section-wrap" id="contact">
-      <p class="eyebrow">LET'S CREATE A CONNECTION</p>
-      <h2>Have a story<br>to <em>tell?</em></h2>
-      <a class="contact-link" href="mailto:hello@mohamedartamity.com">GET IN TOUCH ↗</a>
-      <p class="contact-note">For collaborations, assignments and creative projects.</p>
-    </section>
-  </main>
+<div class="about-text">
+<p><strong>10 Years of Experience in Professional Photography.</strong></p>
 
-  <footer class="footer">
-    <a class="wordmark" href="#home">MOHAMED <span>ARTAMITY</span></a>
-    <span>© <span id="year"></span> MOHAMED ARTAMITY. ALL RIGHTS RESERVED.</span>
-    <a href="#home">BACK TO TOP ↑</a>
-  </footer>
-  <script src="script.js"></script>
+<p>
+I am Mohamed Sobhi, from Khanaqin, Iraq, currently based in Erbil, Kurdistan Region.
+I am a professional photographer with a passion for discovering the world through photography.
+</p>
+
+<p>
+My photography focuses on moments, emotions, human experiences and the small details that often go unnoticed in our daily lives.
+</p>
+
+<p>
+I believe that a photograph is more than a visual record. It should carry meaning, memories, feelings and value. Even simple photographic techniques can create powerful stories when combined with patience, observation and genuine human connection.
+</p>
+
+<p>
+Over the years, photography has become a continuous journey of learning and discovery. It has taught me to observe life from different perspectives, understand people and capture moments that might otherwise disappear.
+</p>
+
+<p>
+For me, photography is about being present, thinking creatively, planning carefully and remaining spontaneous when the right moment appears.
+</p>
+</div>
+</div>
+
+<div class="quote">
+"Photography is not only about what we see; it is about what we feel and what we choose to remember."
+</div>
+</div>
+</section>
+
+<!-- EXHIBITIONS -->
+
+<section id="exhibitions">
+<div class="container">
+<div class="section-label">02 / INTERNATIONAL PARTICIPATION</div>
+<h2 class="section-title">Exhibitions & Recognition</h2>
+
+<div class="exhibitions">
+<div class="exhibition">
+<div class="year">SEPTEMBER 2018</div>
+<h3>Photokina 2018</h3>
+<p>International Photography Exhibition — Koelnmesse, Cologne, Germany.</p>
+</div>
+
+<div class="exhibition">
+<div class="year">NOVEMBER 2018</div>
+<h3>Xposure 2018</h3>
+<p>International Photography Festival — Expo Centre, Sharjah, United Arab Emirates.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="work">
+<div class="container">
+<div class="section-label">03 / DOCUMENTARY PHOTOGRAPHY</div>
+<h2 class="section-title">Stories Behind The Lens</h2>
+
+<!-- PROJECT ONE -->
+
+<div class="project">
+<div>
+<div class="project-tag">Human Stories / Documentary</div>
+<h3>Homeless Eyes</h3>
+<div class="project-image"></div>
+</div>
+
+<div>
+<p>
+The "Homeless Eyes" project is one of the most meaningful photographic journeys I have experienced.
+It developed over three years of photographing displaced children who were forced to leave their homes and live in tents in camps.
+</p>
+
+<p>
+The idea came after witnessing their living conditions and noticing how people often looked at them with sadness and pity. I believed that every child had a unique story that could be seen through their eyes, facial expressions and smiles.
+</p>
+
+<p>
+I wanted to create a different emotional connection between the viewer and the children. Rather than focusing only on hardship, I chose to highlight their individuality, beauty, hope and future.
+</p>
+
+<p>
+During March and April 2016, I spent many mornings visiting camps, searching for children with different eye colours and waiting for the right natural light.
+</p>
+
+<p>
+Building trust was an essential part of the process. Some children were afraid of the camera, so I spent time with them, played with them, returned on different days and showed them photographs before continuing.
+</p>
+
+<p>
+This experience reminded me that documentary photography is not simply about taking pictures. It is about respecting people, understanding their stories and making sure they feel safe and comfortable.
+</p>
+
+<p>
+My hope is that these portraits encourage viewers to see children beyond their circumstances — as individuals with dreams, identities and futures.
+</p>
+</div>
+</div>
+
+<!-- PROJECT TWO -->
+
+<div class="project">
+<div>
+<div class="project-tag">Women / Empowerment / Resilience</div>
+<h3>International Women's Day</h3>
+<div class="project-image women"></div>
+</div>
+
+<div>
+<p>
+Women, particularly in Iraq, continue to face significant challenges and barriers. Through this photographic work, I wanted to highlight the strength, determination and resilience of women working to rebuild their lives and create better opportunities for themselves and their families.
+</p>
+
+<p>
+The project features women who benefited from livelihood support and Buffer Grant activities. Amina, Noor, Karima and Samira are among the participants who took part in business management training and received support to develop their business ideas.
+</p>
+
+<p>
+The training helped them understand the market, prepare business plans, manage resources and take their first steps towards establishing small businesses.
+</p>
+
+<p>
+Through these portraits and stories, I wanted to move beyond simply documenting activities. I wanted to show the people behind the achievements — their ambitions, their courage and their determination to build independent futures.
+</p>
+
+<p>
+Every woman has a story worth listening to, and every story deserves to be seen.
+</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+<div class="container">
+<div class="section-label">04 / VISUAL COLLECTION</div>
+<h2 class="section-title">Selected Photographs</h2>
+<p class="gallery-intro">
+A visual collection of people, places, cultures and everyday moments.
+Each photograph represents a story, a feeling or a memory worth preserving.
+</p>
+
+<div class="gallery">
+<div class="gallery-placeholder">ADD PHOTO 01</div>
+<div class="gallery-placeholder">ADD PHOTO 02</div>
+<div class="gallery-placeholder">ADD PHOTO 03</div>
+<div class="gallery-placeholder">ADD PHOTO 04</div>
+<div class="gallery-placeholder">ADD PHOTO 05</div>
+<div class="gallery-placeholder">ADD PHOTO 06</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+<div class="section-label">05 / GET IN TOUCH</div>
+<h2 class="section-title">Contact</h2>
+
+<div class="contact-grid">
+<div class="contact-heading">
+Let's create<br>something meaningful.
+</div>
+
+<div class="contact-info">
+<p><strong>Mohamed Sobhi</strong></p>
+<p>Erbil, Kurdistan Region, Iraq</p>
+<p>Email: <a href="mailto:mahamed.subhi@gmail.com">mahamed.subhi@gmail.com</a></p>
+<p>Phone: <a href="tel:+9647702258326">+964 770 225 8326</a></p>
+<p>Phone: <a href="tel:+9647512596500">+964 751 259 6500</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container footer-content">
+<div>© 2026 Mohamed Artamity</div>
+<div>Photography · Stories · Memories</div>
+</div>
+</footer>
+
 </body>
 </html>
